@@ -35,7 +35,7 @@
   "devDependencies": {
     "@patchgrid/eslint-config": "workspace:*",
     "@patchgrid/typescript-config": "workspace:*",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
