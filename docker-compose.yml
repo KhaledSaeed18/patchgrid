@@ -58,7 +58,7 @@ services:
     # healthcheck and the init script use. It runs as a non-root user, which is
     # why the volume was renamed: one created by the old root image is not
     # writable by it.
-    image: cgr.dev/chainguard/minio:latest-dev@sha256:81b4b099e8be70b60d9903e7cf3d09154cba92db708dee988450d39833638e5c
+    image: cgr.dev/chainguard/minio:latest-dev@sha256:5ce73f59ed15dad746cde3bcfe5cbc48246c613120a77a08a9dcde30c74b16bc
     restart: unless-stopped
     command: ["server", "/data", "--console-address", ":9001"]
     environment:
@@ -83,7 +83,7 @@ services:
   # One-shot: create the bucket and set CORS so the browser can PUT directly to
   # storage with a presigned URL (ADR-0005). Exits 0 and stays exited.
   minio-init:
-    image: cgr.dev/chainguard/minio-client:latest-dev@sha256:88089adbf38f78512ebf42287eaa5423c9d08ef82866d71616d4ecbf5bd04517
+    image: cgr.dev/chainguard/minio-client:latest-dev@sha256:8bc2a8d452d57c959ef87cf3211ecbeabde8ed398da9c481f98463e642a1ff8e
     depends_on:
       minio:
         condition: service_healthy
@@ -96,7 +96,7 @@ services:
     entrypoint: ["/bin/sh", "/opt/patchgrid/minio/init.sh"]
 
   mailpit:
-    image: axllent/mailpit:latest@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce
+    image: axllent/mailpit:latest@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
     restart: unless-stopped
     environment:
       MP_MAX_MESSAGES: 5000
@@ -117,7 +117,7 @@ services:
   # Prometheus; Grafana is provisioned with both and the tenant dashboard.
   # Off by default so the everyday stack stays light.
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.165.0-386
+    image: otel/opentelemetry-collector-contrib:0.166.0-386
     profiles: ["observability"]
     restart: unless-stopped
     command: ["--config=/etc/otelcol/config.yaml"]
@@ -189,7 +189,7 @@ services:
   # API allows that private, plain-http issuer only because .env sets
   # SSO_ALLOW_PRIVATE_ISSUERS. Admin console: http://localhost:8180/admin.
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8@sha256:c68e286cacd87b942ac1939a0a1481461109d6acd3a57dc496969a319a76bbf0
+    image: quay.io/keycloak/keycloak:26.8@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43
     profiles: ["sso"]
     restart: unless-stopped
     command: ["start-dev", "--import-realm", "--http-port=8180"]
