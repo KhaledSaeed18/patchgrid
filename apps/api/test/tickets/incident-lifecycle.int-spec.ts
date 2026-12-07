@@ -65,6 +65,9 @@ beforeAll(async () => {
     }
   }
   // Every session above was minted on the real clock; from here the clock is ours.
+  // T0 is pinned, and boot ensured only the real month's audit partition and the next (ADR-0034):
+  // a database migrated in any other month has none for T0, and every audited write would fail.
+  await db.$executeRaw`SELECT ensure_audit_log_partition(${T0}::timestamptz)`
   clock.set(T0)
 })
 
