@@ -58,7 +58,7 @@ services:
     # healthcheck and the init script use. It runs as a non-root user, which is
     # why the volume was renamed: one created by the old root image is not
     # writable by it.
-    image: cgr.dev/chainguard/minio:latest-dev@sha256:81b4b099e8be70b60d9903e7cf3d09154cba92db708dee988450d39833638e5c
+    image: cgr.dev/chainguard/minio:latest-dev@sha256:60b0d51b8678ead06f0c1454ad10c29faf525ed89abed16ad8bcb724bd3cf139
     restart: unless-stopped
     command: ["server", "/data", "--console-address", ":9001"]
     environment:
@@ -83,7 +83,7 @@ services:
   # One-shot: create the bucket and set CORS so the browser can PUT directly to
   # storage with a presigned URL (ADR-0005). Exits 0 and stays exited.
   minio-init:
-    image: cgr.dev/chainguard/minio-client:latest-dev@sha256:88089adbf38f78512ebf42287eaa5423c9d08ef82866d71616d4ecbf5bd04517
+    image: cgr.dev/chainguard/minio-client:latest-dev@sha256:1b1356bbed55179ab90ea85ecf90ca558ac5fa25c06a0dca8cbc9fa31ef8d4a3
     depends_on:
       minio:
         condition: service_healthy
@@ -96,7 +96,7 @@ services:
     entrypoint: ["/bin/sh", "/opt/patchgrid/minio/init.sh"]
 
   mailpit:
-    image: axllent/mailpit:latest@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce
+    image: axllent/mailpit:latest@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     restart: unless-stopped
     environment:
       MP_MAX_MESSAGES: 5000
@@ -117,7 +117,7 @@ services:
   # Prometheus; Grafana is provisioned with both and the tenant dashboard.
   # Off by default so the everyday stack stays light.
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.165.0-386
+    image: otel/opentelemetry-collector-contrib:0.167.0-386
     profiles: ["observability"]
     restart: unless-stopped
     command: ["--config=/etc/otelcol/config.yaml"]
@@ -130,7 +130,7 @@ services:
       - tempo
 
   tempo:
-    image: grafana/tempo:2.10.10
+    image: grafana/tempo:2.10.11
     profiles: ["observability"]
     restart: unless-stopped
     command: ["-config.file=/etc/tempo.yaml"]
@@ -139,7 +139,7 @@ services:
       - tempo-data:/var/tempo
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     profiles: ["observability"]
     restart: unless-stopped
     volumes:
@@ -189,7 +189,7 @@ services:
   # API allows that private, plain-http issuer only because .env sets
   # SSO_ALLOW_PRIVATE_ISSUERS. Admin console: http://localhost:8180/admin.
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8@sha256:c68e286cacd87b942ac1939a0a1481461109d6acd3a57dc496969a319a76bbf0
+    image: quay.io/keycloak/keycloak:26.8@sha256:787cf57bff6f1b363a17e15bb87e08b9807159c67c22dc643cf794b740157504
     profiles: ["sso"]
     restart: unless-stopped
     command: ["start-dev", "--import-realm", "--http-port=8180"]
